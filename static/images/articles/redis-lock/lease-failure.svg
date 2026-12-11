@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 720" role="img" aria-labelledby="title desc">
+<title id="title">Redis 租期过期与过期持有者的业务写入时序</title><desc id="desc">A 在 t0 获取租约后暂停。t30 锁到期，t31 B 获取新的锁，t35 A 恢复，t36 A 仍能向业务库发送过期写入。解锁的 owner 对比不能阻止业务数据写入。</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101D34"/><stop offset="1" stop-color="#0A1221"/></linearGradient><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#93A7C5"/></marker></defs>
+<rect width="1480" height="720" rx="25" fill="url(#bg)"/>
+<text x="55" y="65" fill="#E7F0FF" font-family="Noto Sans CJK SC, PingFang SC, sans-serif" font-size="36" font-weight="700">锁过期 ≠ 旧进程停止</text>
+<text x="57" y="107" fill="#A7B8D4" font-family="Noto Sans CJK SC, PingFang SC, sans-serif" font-size="20">一份租约的过期，不会取消另一个进程已经开始的业务执行</text>
+<g font-family="Noto Sans CJK SC, PingFang SC, sans-serif" font-weight="600" font-size="21">
+<text x="54" y="204" fill="#7FC8F8">CLIENT A</text><text x="54" y="309" fill="#8FB5DF">REDIS</text><text x="54" y="414" fill="#7EE3C9">CLIENT B</text><text x="54" y="519" fill="#FFB6A5">业务数据库</text>
+</g>
+<g stroke="#4A5D78" stroke-dasharray="5 10" stroke-width="2" opacity=".7"><path d="M240 196 H1430 M240 302 H1430 M240 408 H1430 M240 514 H1430"/></g>
+<g font-family="Noto Sans CJK SC, PingFang SC, sans-serif" text-anchor="middle">
+<g fill="#B7C8DF" font-size="20"><text x="335" y="628">t0</text><text x="545" y="628">t1</text><text x="755" y="628">t30</text><text x="965" y="628">t31</text><text x="1175" y="628">t35</text><text x="1370" y="628">t36</text></g>
+<g stroke="#34506E" stroke-dasharray="6 8"><path d="M335 158 V592 M545 158 V592 M755 158 V592 M965 158 V592 M1175 158 V592 M1370 158 V592"/></g>
+<rect x="265" y="172" width="140" height="55" rx="12" fill="#214D79" stroke="#67BDFF" stroke-width="2"/><text x="335" y="207" fill="#D6F1FF" font-size="21" font-weight="700">A 获取锁</text>
+<rect x="483" y="172" width="125" height="55" rx="12" fill="#5E4A2F" stroke="#EAC47A" stroke-width="2"/><text x="545" y="207" fill="#FFF0C6" font-size="20">长时间暂停</text>
+<rect x="690" y="278" width="130" height="52" rx="12" fill="#6F3D42" stroke="#F78A91" stroke-width="2"/><text x="755" y="311" fill="#FFE5E7" font-size="20">TTL 过期</text>
+<rect x="895" y="382" width="140" height="55" rx="12" fill="#195448" stroke="#4DE3BA" stroke-width="2"/><text x="965" y="416" fill="#DFFFF6" font-size="21" font-weight="700">B 获取锁</text>
+<rect x="1111" y="172" width="128" height="55" rx="12" fill="#693D39" stroke="#F78B77" stroke-width="2"/><text x="1175" y="207" fill="#FFE1DC" font-size="21">A 恢复</text>
+<rect x="1297" y="485" width="143" height="57" rx="12" fill="#793E37" stroke="#FF9181" stroke-width="2"/><text x="1368" y="520" fill="#FFE7E2" font-size="20" font-weight="700">旧写入到达</text>
+</g>
+<g stroke-width="4" fill="none" marker-end="url(#arrow)"><path d="M335 230 V270" stroke="#67BDFF"/><path d="M965 378 V333" stroke="#4DE3BA"/><path d="M1239 200 H1369 V476" stroke="#FF9181"/></g>
+<g font-family="Noto Sans CJK SC, PingFang SC, sans-serif" font-size="18" fill="#ABBED8"><text x="430" y="345">owner=A，有效期 30s</text><text x="900" y="347">owner=B</text><text x="1145" y="565" fill="#FFAD9D">若业务库无版本约束，仍可提交</text></g>
+<rect x="54" y="654" width="1370" height="39" rx="10" fill="#203148"/>
+<text x="80" y="681" font-family="Noto Sans CJK SC, PingFang SC, sans-serif" font-size="19" fill="#D6E6FB">结论：Lua 比较释放保护的是 Redis 锁记录；CAS / Fencing 保护的是业务数据。两者的原子范围不同。</text>
+</svg>
