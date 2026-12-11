@@ -19,7 +19,7 @@ images: ["/images/articles/agent-idempotency/approval-boundaries.svg"]
 
 如果系统只用 HTTP 请求键去重，就没有理由把两次确认识别为同一个业务操作；如果只加数据库唯一键，又可能把“业务已完成”误当成失败返回，无法恢复原回执。
 
-这篇文章用一个可公开讨论的**合成审批场景**拆分出三个边界：请求重试、同一版本的业务操作、关系和回执的共同提交。这套思路同样适用于工具执行、订单确认、消息消费和异步回调。所有示例代码用于解释设计约束，不代表任何雇主的内部实现。
+以审批生成关系为例，需要分别处理三个问题：请求重试、同一版本的业务操作，以及关系和回执的共同提交。这些约束也适用于订单确认、消息消费和异步回调。
 
 > **核心判断**：幂等不是“重复请求返回成功”这么简单；它要求相同业务事实跨不同请求键最终归并到同一份可查询的结果，且不能把不同用户意图误判为同一次操作。
 
@@ -131,7 +131,7 @@ flowchart TD
 | 数据提交成功但响应丢失 | 再次查询到原回执 | 新请求不重复写业务数据 |
 | 工具执行成功而回调超时 | 通过下游操作 ID 核对 | 不应盲目再次执行副作用 |
 
-这里的检查表是一份工程验收清单，不声称上述所有情形都已在本文随附的公开代码中被验证。真正上线前应把每一行落成可执行测试，记录运行环境、故障注入方式和数据一致性检查命令。
+这张表列出了故障注入的测试设计与预期结果，而非实测数据。具体实现还需要补充自动化测试，验证各个故障窗口下的数据一致性。
 
 ## 适用范围决定下一步设计
 
@@ -154,5 +154,3 @@ flowchart TD
 - [AWS Builders' Library：Making retries safe with idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
 - [PostgreSQL：INSERT ... ON CONFLICT](https://www.postgresql.org/docs/current/sql-insert.html)
 - [PostgreSQL：Transactions](https://www.postgresql.org/docs/current/tutorial-transactions.html)
-
-本文的例子是公开可复用的架构推演；它没有披露任何企业源码、业务数据或内部调用地址。文中的测试清单属于设计建议，不应被理解成公开可复现的实测报告。
