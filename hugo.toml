@@ -1,9 +1,6 @@
 baseURL = 'https://songdehuacool.github.io/'
 title = 'songdehua blog'
 
-[module]
-  proxy = 'https://goproxy.cn,direct'
-
 # 设置默认的语言 ["en", "zh-cn", "fr", "pl", ...]
 defaultContentLanguage = "zh-cn"
 # 网站语言, 仅在这里 CN 大写 ["en", "zh-CN", "fr", "pl", ...]
@@ -16,6 +13,9 @@ theme = "FixIt"
 # 是否使用 emoji 代码
 enableEmoji = true
 
+
+[module]
+  proxy = 'https://goproxy.cn,direct'
 
 [menu]
 
@@ -61,16 +61,6 @@ enableEmoji = true
       [menu.main.params]
         icon = "fa-solid fa-tags"
   [[menu.main]]
-    identifier = "collection"
-    pre = ""
-    post = ""
-    name = "集子"
-    url = "/collection/"
-    title = ""
-    weight = 4
-      [menu.main.params]
-        icon = "fa-solid fa-bookmark"
-  [[menu.main]]
     identifier = "about"
     pre = ""
     post = ""
@@ -90,7 +80,7 @@ enableEmoji = true
   # FixIt 0.2.15 | CHANGED FixIt theme version
   version = "0.2.X" # e.g. "0.2.X", "0.2.15", "v0.2.15" etc.
   # site description
-  description = "书藏的个人博客，记录学习，记录生活"
+  description = "宋德华的个人博客"
   # site keywords
   keywords = ["Blog", "Blockchain", "Book", "Movie", "Life","Journey"]
   # site default theme ["light", "dark", "auto"]
