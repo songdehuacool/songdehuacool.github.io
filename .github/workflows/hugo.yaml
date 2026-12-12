@@ -70,6 +70,14 @@ jobs:
           test -f ./public/technical/pages/index.html
           test "$(find ./public/technical/pages -maxdepth 1 -name '*.html' | wc -l | tr -d ' ')" = 113
           test -z "$(find ./public/technical -iname '*study-summary-of-power-supply-station*' -print -quit)"
+      - name: 生成统一首页、文章归档、分类和标签
+        run: |
+          test -f ./public/2024/poetry/index.html
+          python3 ./deploy/refresh_portal.py ./public
+          test -f ./public/index.html
+          test -f ./public/posts/index.html
+          test -f ./public/categories/index.html
+          test -f ./public/tags/index.html
       - name: 上传构建产物
         uses: actions/upload-pages-artifact@v5
         with:
