@@ -9,6 +9,7 @@ from html.parser import HTMLParser
 from collections import Counter
 from urllib.parse import urlparse
 import argparse, json, re, xml.etree.ElementTree as ET
+from home_animation import animated_home
 
 SITE='https://songdehuacool.github.io'
 TOPICS=[
@@ -128,7 +129,7 @@ def render(root):
     write(root,'portal-assets/portal.css',CSS);write(root,'portal-assets/portal.js',JS);write(root,'portal-assets/article-nav.css',ARTICLE_CSS)
     hero=f'<header class="portal-hero"><div><div class="portal-kicker">BACKEND ENGINEERING · 技术笔记</div><h1>从实现原理<br>到工程实践</h1><p>聚焦 Go 语言、运行时、网络协议、系统设计与工程工具。围绕技术机制组织文章，方便沿着专题持续深入。</p><div class="portal-metrics"><span><b>{cats.total()-cats.get("notes",0)}</b>篇技术文章</span><span><b>{len(TOPICS)}</b>个技术专题</span><span><b>{len(tags)}</b>个标签</span></div><div class="portal-hero-links"><a class="portal-cta" href="#archive">阅读文章 →</a><a class="portal-cta secondary" href="/categories/">浏览分类</a></div></div>{HERO_ART}</header>'
     home=hero+'<section id="archive" class="portal-section"><div class="portal-heading"><h2>精选阅读</h2><a href="/posts/">全部文章索引 →</a></div>'+search_box(n)+'<section data-portal-group><div class="portal-feature-grid">'+''.join(feature(by_slug[s]) for s in FEATURED)+'</div></section><section id="topics" class="portal-section"><div class="portal-heading"><h2>技术专题</h2><a href="/categories/">全部分类 →</a></div>'+topic_grid(articles)+'</section><section class="portal-section"><div class="portal-heading"><h2>文章归档</h2><small>按专题浏览</small></div><div class="portal-catalog"><div>'+group_list([a for a in articles if a['slug'] not in FEATURED])+'<p class="portal-empty" id="portal-empty" hidden>没有匹配的文章，请尝试其他关键词。</p></div>'+sidebar(articles)+'</div></section></section>'
-    write(root,'index.html',page('首页','Go、操作系统、网络协议、数据结构与工程实践技术文章。','/',home,'home'))
+    write(root,'index.html',animated_home(page('首页','Go、操作系统、网络协议、数据结构与工程实践技术文章。','/',home,'home'), n-cats.get('notes',0), len(TOPICS), len(tags)))
     archive=intro('全部文章',f'收录 {n} 篇文章，按技术专题组织。搜索标题或技术标签即可定位。','ARTICLE INDEX','全部文章')+'<section class="portal-section">'+search_box(n)+'<div class="portal-catalog"><div>'+group_list(articles)+'<p class="portal-empty" id="portal-empty" hidden>没有匹配的文章，请尝试其他关键词。</p></div>'+sidebar(articles)+'</div></section>'
     write(root,'posts/index.html',page('全部文章','完整文章索引，支持标题和技术标签搜索。','/posts/',archive,'posts'))
     category=intro('文章分类','按知识领域组织，沿专题阅读。','TOPICS','分类')+'<section class="portal-section">'+topic_grid(articles)+'</section>'
