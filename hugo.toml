@@ -71,6 +71,14 @@ enableEmoji = true
       [menu.main.params]
         icon = "fa-solid fa-info-circle"
 
+  [[menu.main]]
+    identifier = "technical"
+    name = "技术专题"
+    url = "/technical/"
+    weight = 4
+    [menu.main.params]
+      icon = "fa-solid fa-book-open"
+
 # -------------------------------------------------------------------------------------
 # Theme Core Configuration
 # See: https://fixit.lruihao.cn/documentation/basics/#theme-configuration

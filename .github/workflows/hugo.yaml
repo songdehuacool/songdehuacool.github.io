@@ -62,6 +62,14 @@ jobs:
         run: |
           mkdir -p ./public/lc105
           cp -R ./lc105/. ./public/lc105/
+      - name: 发布技术专题
+        run: |
+          echo '3685ab0513dd4a11dd2b4b45b24d8cc86c54121041babc23707004ef7e42eb3d  deploy/technical-site.zip' | sha256sum -c -
+          mkdir -p ./public/technical
+          unzip -q ./deploy/technical-site.zip -d ./public/technical
+          test -f ./public/technical/pages/index.html
+          test "$(find ./public/technical/pages -maxdepth 1 -name '*.html' | wc -l | tr -d ' ')" = 113
+          test -z "$(find ./public/technical -iname '*study-summary-of-power-supply-station*' -print -quit)"
       - name: 上传构建产物
         uses: actions/upload-pages-artifact@v5
         with:
